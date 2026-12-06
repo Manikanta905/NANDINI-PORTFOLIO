@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boddu Nandhini | ECE Portfolio — IoT · Embedded Systems · VLSI</title>
+  <meta name="description" content="Portfolio of Boddu Nandhini, Electronics & Communication Engineering student at Avanthi Institute of Engineering and Technology. IoT, Embedded Systems, VLSI projects and experience." />
+  <meta name="keywords" content="Boddu Nandhini, ECE, Embedded Systems, IoT, VLSI, portfolio, Avanthi Institute" />
+  <meta name="author" content="Boddu Nandhini" />
+  <meta property="og:title" content="Boddu Nandhini | ECE Portfolio" />
+  <meta property="og:description" content="Electronics & Communication Engineering student — IoT, Embedded Systems, VLSI." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== Animated background layers ===== -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--cyan" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--violet" aria-hidden="true"></div>
+
+  <!-- ===== Floating 3D Navbar ===== -->
+  <header class="navbar" id="navbar">
+    <nav class="nav-inner glass" aria-label="Primary">
+      <a href="#home" class="nav-logo" aria-label="Home">
+        <span class="logo-mark">BN</span>
+        <span class="logo-text">Nandhini<span class="dot">.</span></span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#certifications" class="nav-link">Certifications</a></li>
+        <li><a href="#achievements" class="nav-link">Achievements</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero section" id="home">
+      <div class="hero-circuit" aria-hidden="true">
+        <svg viewBox="0 0 600 600" fill="none">
+          <path class="circuit-line" d="M40 300 H180 V180 H320 V300 H560" />
+          <path class="circuit-line circuit-line--2" d="M60 520 H220 V400 H420 V520 H560" />
+          <path class="circuit-line circuit-line--3" d="M300 40 V160 H460 V260" />
+          <circle class="circuit-node" cx="180" cy="180" r="5" />
+          <circle class="circuit-node" cx="320" cy="300" r="5" />
+          <circle class="circuit-node" cx="460" cy="260" r="5" />
+          <circle class="circuit-node" cx="220" cy="400" r="5" />
+          <rect class="circuit-chip" x="330" y="120" width="46" height="46" rx="6" />
+          <rect class="circuit-chip circuit-chip--2" x="430" y="380" width="38" height="38" rx="6" />
+        </svg>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-text reveal">
+          <p class="hero-eyebrow">ECE Portfolio · Avanthi Institute of Engineering &amp; Technology</p>
+          <h1 class="hero-title">Hi, I'm <span class="grad-text">Boddu Nandhini</span></h1>
+          <div class="hero-roles">
+            <span class="role-chip">Electronics &amp; Communication Engineering Student</span>
+            <span class="role-chip">Embedded Systems Enthusiast</span>
+            <span class="role-chip">IoT Developer</span>
+            <span class="role-chip">Aspiring VLSI Engineer</span>
+          </div>
+          <p class="hero-desc">
+            Passionate about electronics, embedded systems, IoT, and innovative technology
+            solutions. Exploring hardware-software integration and developing practical
+            engineering projects.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore My Projects</a>
+            <a href="#contact" class="btn btn-ghost">Contact Me</a>
+            <a href="assets/resume.pdf" class="btn btn-glass" download>Download Resume</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat glass"><span class="stat-num">8.06</span><span class="stat-label">GPA</span></div>
+            <div class="stat glass"><span class="stat-num">3+</span><span class="stat-label">Projects</span></div>
+            <div class="stat glass"><span class="stat-num">2</span><span class="stat-label">Certifications</span></div>
+          </div>
+        </div>
+
+        <!-- 3D Profile Frame -->
+        <div class="hero-visual reveal" id="profile-scene">
+          <div class="profile-stage" id="profile-stage">
+            <div class="ring ring--outer"></div>
+            <div class="ring ring--inner"></div>
+            <div class="ring ring--dash"></div>
+            <div class="profile-glow"></div>
+            <div class="profile-frame glass">
+              <div class="profile-img-wrap">
+                <img src="assets/profile.png" alt="Boddu Nandhini — profile photo placeholder"
+                     id="profile-img" onerror="this.style.display='none';document.getElementById('profile-fallback').style.display='flex';" />
+                <div class="profile-fallback" id="profile-fallback">
+                  <span class="fallback-initial">BN</span>
+                  <span class="fallback-note">Profile photo<br />coming soon</span>
+                </div>
+              </div>
+              <div class="profile-caption">Boddu Nandhini</div>
+            </div>
+            <div class="profile-platform"></div>
+
+            <!-- Floating electronic icons -->
+            <div class="float-chip float-chip--1" data-depth="30">µC</div>
+            <div class="float-chip float-chip--2" data-depth="45">IoT</div>
+            <div class="float-chip float-chip--3" data-depth="25">VLSI</div>
+            <div class="float-chip float-chip--4" data-depth="55">AI</div>
+            <div class="float-chip float-chip--5" data-depth="35">PCB</div>
+            <div class="float-chip float-chip--6" data-depth="50">ADC</div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-down" aria-label="Scroll to about section">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section" id="about">
+      <div class="section-head reveal">
+        <span class="section-tag">// 01</span>
+        <h2 class="section-title">About <span class="grad-text">Me</span></h2>
+        <p class="section-sub">Engineer. Builder. Curious mind.</p>
+      </div>
+
+      <div class="about-grid">
+        <article class="glass about-card tilt-card reveal">
+          <p class="about-text">
+            I am <strong>Boddu Nandhini</strong>, an Electronics and Communication
+            Engineering student at <strong>Avanthi Institute of Engineering and
+            Technology</strong>. I am passionate about Embedded Systems, IoT, VLSI
+            Design, and electronic hardware applications. I enjoy working on
+            practical engineering projects involving sensors, microcontrollers, and
+            hardware-software integration.
+          </p>
+          <div class="about-chips">
+            <span class="chip">Embedded Systems</span>
+            <span class="chip">IoT</span>
+            <span class="chip">VLSI Design</span>
+            <span class="chip">Sensor Interfacing</span>
+          </div>
+        </article>
+
+        <div class="about-cards reveal">
+          <div class="info-card glass tilt-card"><span class="info-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v5"/></svg></span><h3>B.Tech ECE</h3><p>Avanthi Institute of Engineering &amp; Technology</p></div>
+          <div class="info-card glass tilt-card"><span class="info-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 20v-6M11 20V8M16 20v-9M21 20V4"/></svg></span><h3>GPA: 8.06</h3><p>Academic performance, 2024–2027</p></div>
+          <div class="info-card glass tilt-card"><span class="info-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 010 7M15.5 8.5a5 5 0 000 7M5.6 5.6a9 9 0 010 12.8M18.4 5.6a9 9 0 000 12.8"/></svg></span><h3>IoT &amp; Embedded</h3><p>Microcontrollers, sensors, firmware</p></div>
+          <div class="info-card glass tilt-card"><span class="info-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.6c2.6.2 4.4 1.6 5 4.4"/></svg></span><h3>Team Leadership</h3><p>Led project design &amp; planning</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EDUCATION ===== -->
+    <section class="section" id="education">
+      <div class="section-head reveal">
+        <span class="section-tag">// 02</span>
+        <h2 class="section-title">Education <span class="grad-text">Journey</span></h2>
+        <p class="section-sub">A timeline of learning and growth.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-line" aria-hidden="true"></div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-node"></div>
+          <div class="timeline-card glass tilt-card">
+            <span class="timeline-badge">2024 — 2027</span>
+            <h3>B.Tech — Electronics &amp; Communication Engineering</h3>
+            <p class="timeline-org">Avanthi Institute of Engineering and Technology</p>
+            <p class="timeline-gpa">GPA: <strong>8.06</strong></p>
+            <div class="focus-row">
+              <span class="chip">IoT</span><span class="chip">Embedded Systems</span><span class="chip">VLSI Design</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item timeline-item--right reveal">
+          <div class="timeline-node"></div>
+          <div class="timeline-card glass tilt-card">
+            <span class="timeline-badge">2021 — 2024</span>
+            <h3>Diploma — Electronics &amp; Communication Engineering</h3>
+            <p class="timeline-org">VMR Polytechnic</p>
+            <p class="timeline-gpa">First Class with Distinction</p>
+            <div class="focus-row">
+              <span class="chip">Basic Electronics</span><span class="chip">Circuit Theory</span><span class="chip">Electronic Devices</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section class="section" id="skills">
+      <div class="section-head reveal">
+        <span class="section-tag">// 03</span>
+        <h2 class="section-title">Skill <span class="grad-text">Constellation</span></h2>
+        <p class="section-sub">Hover the cards — they tilt in 3D.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group glass reveal">
+          <h3 class="skill-group-title">Programming</h3>
+          <div class="skill-orbit" data-orbit="programming"></div>
+          <ul class="skill-list">
+            <li><span class="skill-dot skill-dot--cyan"></span>C</li>
+            <li><span class="skill-dot skill-dot--cyan"></span>Python</li>
+          </ul>
+        </div>
+        <div class="skill-group glass reveal">
+          <h3 class="skill-group-title">Core Technical</h3>
+          <div class="skill-orbit" data-orbit="technical"></div>
+          <ul class="skill-list">
+            <li><span class="skill-dot skill-dot--violet"></span>Embedded Systems</li>
+            <li><span class="skill-dot skill-dot--violet"></span>Circuit Design</li>
+            <li><span class="skill-dot skill-dot--violet"></span>Sensor Interfacing</li>
+            <li><span class="skill-dot skill-dot--violet"></span>Microcontrollers</li>
+          </ul>
+        </div>
+        <div class="skill-group glass reveal">
+          <h3 class="skill-group-title">Tools</h3>
+          <div class="skill-orbit" data-orbit="tools"></div>
+          <ul class="skill-list">
+            <li><span class="skill-dot skill-dot--cyan"></span>VLSI Basics</li>
+            <li><span class="skill-dot skill-dot--cyan"></span>MATLAB Basics</li>
+          </ul>
+        </div>
+        <div class="skill-group glass reveal">
+          <h3 class="skill-group-title">Soft Skills</h3>
+          <div class="skill-orbit" data-orbit="soft"></div>
+          <ul class="skill-list">
+            <li><span class="skill-dot skill-dot--violet"></span>Leadership &amp; Team Management</li>
+            <li><span class="skill-dot skill-dot--violet"></span>Effective Communication</li>
+            <li><span class="skill-dot skill-dot--violet"></span>Problem Solving</li>
+            <li><span class="skill-dot skill-dot--violet"></span>Teamwork</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section class="section" id="projects">
+      <div class="section-head reveal">
+        <span class="section-tag">// 04</span>
+        <h2 class="section-title">Featured <span class="grad-text">Projects</span></h2>
+        <p class="section-sub">Interactive 3D glass project cards — move your mouse over them.</p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Accident Detection -->
+        <article class="project-card glass tilt-card reveal" data-tilt>
+          <div class="project-visual project-visual--sensor">
+            <div class="accident-scene">
+              <div class="accident-car"></div>
+              <div class="accident-wave"></div>
+              <div class="accident-wave accident-wave--2"></div>
+              <div class="accident-alert"></div>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">IoT · Sensors · Alert System</span>
+            <h3>Accident Detection &amp; Alert System</h3>
+            <p class="project-role">Role: <strong>Project Lead</strong></p>
+            <p class="project-desc">
+              Designed a sensor-based concept to detect a possible accident and
+              trigger an alert. Collaborated with the team on system design, sensor
+              integration, and alert-flow planning, focusing on reducing response
+              time through notifications.
+            </p>
+            <div class="project-details">
+              <span>Sensor Fusion</span><span>Real-time Alert</span><span>Team Leadership</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Water Monitoring -->
+        <article class="project-card glass tilt-card reveal" data-tilt>
+          <div class="project-visual project-visual--water">
+            <div class="tank-scene">
+              <div class="tank">
+                <div class="tank-water"></div>
+                <div class="tank-sensor"></div>
+                <div class="tank-pump"></div>
+              </div>
+              <div class="tank-wave"></div>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">IoT · Microcontroller · Automation</span>
+            <h3>Smart Automatic Water Monitoring System</h3>
+            <p class="project-role">IoT-based monitoring concept</p>
+            <p class="project-desc">
+              Developed an IoT-based concept to monitor water levels using sensors
+              and a microcontroller. Planned automatic pump control based on
+              detected water levels to support efficient water usage and reduce
+              overflow.
+            </p>
+            <div class="project-details">
+              <span>Level Sensing</span><span>Pump Control</span><span>Water Efficiency</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <section class="section" id="experience">
+      <div class="section-head reveal">
+        <span class="section-tag">// 05</span>
+        <h2 class="section-title">Internship &amp; <span class="grad-text">Experience</span></h2>
+        <p class="section-sub">Hands-on learning in embedded systems.</p>
+      </div>
+
+      <div class="timeline timeline--exp">
+        <div class="timeline-line" aria-hidden="true"></div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-node timeline-node--exp"></div>
+          <div class="timeline-card glass tilt-card">
+            <span class="timeline-badge">2023 — 2024</span>
+            <h3>Embedded Systems Intern</h3>
+            <p class="timeline-org">IndusTech Solutions</p>
+            <ul class="exp-list">
+              <li>Explored embedded system architecture and microcontroller applications.</li>
+              <li>Learned sensor interfacing and hardware-software integration.</li>
+              <li>Gained exposure to electronic circuit connections and basic embedded programming.</li>
+              <li>Studied signal input processing and output control.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item timeline-item--right reveal">
+          <div class="timeline-node timeline-node--exp"></div>
+          <div class="timeline-card glass tilt-card">
+            <span class="timeline-badge">2024</span>
+            <h3>Embedded Systems Training</h3>
+            <p class="timeline-org">TBOCWWB</p>
+            <ul class="exp-list">
+              <li>Studied microcontroller architecture and embedded hardware applications.</li>
+              <li>Gained knowledge of hardware integration and system operation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CERTIFICATIONS ===== -->
+    <section class="section" id="certifications">
+      <div class="section-head reveal">
+        <span class="section-tag">// 06</span>
+        <h2 class="section-title">Certifi<span class="grad-text">cations</span></h2>
+        <p class="section-sub">Continuous learning, always.</p>
+      </div>
+
+      <div class="cert-grid">
+        <article class="cert-card glass tilt-card reveal">
+          <div class="cert-icon"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="11" rx="3"/><circle cx="9" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.4" fill="currentColor" stroke="none"/><path d="M12 7V4M9 4h6"/><path d="M9 17v1.5M15 17v1.5"/></svg></div>
+          <h3>Introduction to Artificial Intelligence</h3>
+          <p class="cert-org">Infosys Springboard · 2026</p>
+          <ul class="cert-topics">
+            <li>Machine Learning Basics</li>
+            <li>Neural Networks</li>
+            <li>AI Applications</li>
+          </ul>
+        </article>
+        <article class="cert-card glass tilt-card reveal">
+          <div class="cert-icon"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div>
+          <h3>Internet of Things</h3>
+          <p class="cert-org">Cisco Networking Academy · 2026</p>
+          <ul class="cert-topics">
+            <li>IoT Architecture</li>
+            <li>Sensors</li>
+            <li>Cloud Connectivity</li>
+            <li>Security Basics</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== ACHIEVEMENTS ===== -->
+    <section class="section" id="achievements">
+      <div class="section-head reveal">
+        <span class="section-tag">// 07</span>
+        <h2 class="section-title">Achieve<span class="grad-text">ments</span></h2>
+        <p class="section-sub">Recognition for the work.</p>
+      </div>
+
+      <article class="achievement-card glass reveal">
+        <div class="trophy-scene">
+          <div class="trophy">
+            <div class="trophy-cup"></div>
+            <div class="trophy-base"></div>
+            <div class="trophy-glow"></div>
+          </div>
+          <div class="trophy-spark trophy-spark--1"></div>
+          <div class="trophy-spark trophy-spark--2"></div>
+          <div class="trophy-spark trophy-spark--3"></div>
+        </div>
+        <div class="achievement-body">
+          <span class="achievement-badge">First Prize — Ignite 2026</span>
+          <h3>PPT Presentation on "AI in Electronics"</h3>
+          <p>Recognized for an outstanding presentation on the convergence of
+             Artificial Intelligence and Electronics at the Ignite 2026 competition.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section" id="contact">
+      <div class="section-head reveal">
+        <span class="section-tag">// 08</span>
+        <h2 class="section-title">Let's <span class="grad-text">Connect</span></h2>
+        <p class="section-sub">Have a project idea or opportunity? Reach out.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <a class="contact-item glass" href="mailto:nandhiniboddu123@gmail.com">
+            <span class="contact-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
+            <div><span class="contact-label">Email</span><span class="contact-value">nandhiniboddu123@gmail.com</span></div>
+          </a>
+          <a class="contact-item glass" href="tel:+919390408383">
+            <span class="contact-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>
+            <div><span class="contact-label">Phone</span><span class="contact-value">+91 93904 08383</span></div>
+          </a>
+          <div class="contact-item glass">
+            <span class="contact-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11a7 7 0 0114 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <div><span class="contact-label">Location</span><span class="contact-value">Telangana, India</span></div>
+          </div>
+          <a class="contact-item glass" href="https://linkedin.com/in/nandhini-boddu-7b8363367" target="_blank" rel="noopener">
+            <span class="contact-icon contact-icon--li"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.51v-7.05c0-1.68-.03-3.84-2.34-3.84-2.35 0-2.71 1.83-2.71 3.72V23H8.34z"/></svg></span>
+            <div><span class="contact-label">LinkedIn</span><span class="contact-value">nandhini-boddu-7b8363367</span></div>
+          </a>
+        </div>
+
+        <form class="contact-form glass reveal" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cf-name">Name</label>
+              <input type="text" id="cf-name" name="name" placeholder="Your name" required />
+              <span class="form-error" data-error="cf-name"></span>
+            </div>
+            <div class="form-group">
+              <label for="cf-email">Email</label>
+              <input type="email" id="cf-email" name="email" placeholder="you@example.com" required />
+              <span class="form-error" data-error="cf-email"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cf-subject">Subject</label>
+            <input type="text" id="cf-subject" name="subject" placeholder="What's this about?" required />
+            <span class="form-error" data-error="cf-subject"></span>
+          </div>
+          <div class="form-group">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="5" placeholder="Write your message..." required></textarea>
+            <span class="form-error" data-error="cf-message"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="form-note">Tip: To enable real email delivery, connect this form to a service like Formspree or EmailJS and set the endpoint in <code>script.js</code>.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Designed &amp; built by <strong>Boddu Nandhini</strong> · ECE Portfolio</p>
+    <p class="footer-sub">Pure HTML · CSS · JavaScript — no frameworks.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
